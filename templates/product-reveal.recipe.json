@@ -1,0 +1,16 @@
+{
+  "$schema": "effect-recipe.schema.json",
+  "name": "canister-reveal",
+  "intent": "The canister forms from the air stream and lands with one pulse.",
+  "canvas": {"width": 640, "height": 360, "fps": 24, "frames": 48, "seed": 11},
+  "layers": [
+    {"id": "plate", "type": "plate", "params": {"top": "#141c2e", "bottom": "#05060b"}},
+    {"id": "streaks", "type": "flow_streaks", "blend": "add", "opacity": 0.6, "params": {"count": 140, "drift": [0.3, -0.04], "obstacle": [0.889, 0.52, 0.3]}},
+    {"id": "air_glow", "type": "glow", "blend": "add", "params": {"source": "streaks", "strength": 0.7}},
+    {"id": "wave", "type": "shockwave", "blend": "add", "start": 27, "params": {"max_radius": 0.9, "duration": 0.85, "intensity": 1.6, "refraction": 0.02}},
+    {"id": "wave_glow", "type": "glow", "blend": "add", "start": 27, "params": {"source": "wave", "strength": 0.6}},
+    {"id": "product", "type": "dissolve", "start": 4, "end": 30, "params": {"reveal": true, "field": "linear", "angle": -90, "noise_amount": 0.4}},
+    {"id": "product_hold", "type": "element", "start": 30},
+    {"id": "edge_glow", "type": "glow", "blend": "add", "start": 4, "end": 30, "params": {"source": "product", "threshold": 1.4, "strength": 0.9}}
+  ]
+}

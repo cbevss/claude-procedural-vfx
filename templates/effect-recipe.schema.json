@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Effect recipe",
+  "description": "Layers composited bottom to top in linear light with premultiplied alpha.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["canvas", "layers"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string" },
+    "intent": { "type": "string", "description": "What the viewer should notice, in one sentence." },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "fps", "frames", "seed"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 16, "maximum": 8192 },
+        "height": { "type": "integer", "minimum": 16, "maximum": 8192 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "frames": { "type": "integer", "minimum": 1 },
+        "seed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "layers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/layer" } }
+  },
+  "$defs": {
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "type": { "type": "string", "enum": ["plate", "element", "dissolve", "shockwave", "flow_streaks", "glow"] },
+        "blend": { "type": "string", "enum": ["over", "add", "screen", "multiply"] },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "start": { "type": "integer", "minimum": 0, "description": "First frame on which the layer exists." },
+        "end": { "type": "integer", "minimum": 1, "description": "First frame on which it no longer exists." },
+        "params": { "type": "object" }
+      }
+    }
+  }
+}

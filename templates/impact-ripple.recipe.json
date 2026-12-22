@@ -1,0 +1,14 @@
+{
+  "$schema": "effect-recipe.schema.json",
+  "name": "surface-ripple",
+  "intent": "A tap on the product sends one ripple through the backdrop.",
+  "canvas": { "width": 640, "height": 360, "fps": 24, "frames": 36, "seed": 3 },
+  "layers": [
+    { "id": "plate", "type": "plate", "params": { "top": "#1b2b33", "bottom": "#070d12" } },
+    { "id": "streaks", "type": "flow_streaks", "blend": "screen", "opacity": 0.6,
+      "params": { "count": 90, "intensity": 0.8 } },
+    { "id": "ripple", "type": "shockwave", "blend": "add", "start": 6,
+      "params": { "mode": "ripple", "duration": 1.5, "intensity": 1.4, "refraction": 0.018 } },
+    { "id": "product", "type": "element" }
+  ]
+}
